@@ -1,0 +1,6 @@
+{
+  "name": "LUBEOR",
+  "description": "Travel, lifestyle, beauty & wellness. Experiencias, descubrimientos y pequeños hábitos para disfrutar más de cada etapa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

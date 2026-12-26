@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta LUBEOR / Lucia A. Beorda — fondo crema con tipografía verde bosque */
+  --color-lubeor-forest: #243527;
+  --color-lubeor-forest-soft: #3a4e3d;
+  --color-lubeor-forest-muted: #4b5d4e;
+  --color-lubeor-olive: #3a4539;
+  --color-lubeor-terracotta: #ac5e3f;
+  --color-lubeor-terracotta-hover: #9a5236;
+  --color-lubeor-terracotta-soft: #c47e5e;
+  --color-lubeor-cream: #f7f3ed;
+  --color-lubeor-cream-light: #fbf9f5;
+  --color-lubeor-sand: #e6dac7;
+
+  /* Tipografías de referencia */
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-lubeor-cream);
+    color: var(--color-lubeor-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-lubeor-cream);
+    color: var(--color-lubeor-forest);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(36, 53, 39, 0.16);
+    color: var(--color-lubeor-forest);
+  }
+}
+
+/* Fondo crema cálido con sutil luz ambiental */
+.lubeor-canvas {
+  background-color: var(--color-lubeor-cream);
+  background-image:
+    radial-gradient(circle at 16% 14%, rgba(230, 218, 199, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 86% 88%, rgba(36, 53, 39, 0.05) 0%, transparent 44%),
+    linear-gradient(155deg, #faf7f2 0%, #f7f3ed 52%, #f1ece2 100%);
+}
+
+/* Transición editorial suave respetando preferencias de movimiento */
+.lubeor-card-transition {
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lubeor-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lubeor-reveal {
+  animation: lubeor-fade-up 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lubeor-delay-1 {
+  animation-delay: 60ms;
+}
+
+.lubeor-delay-2 {
+  animation-delay: 120ms;
+}
+
+.lubeor-delay-3 {
+  animation-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lubeor-reveal {
+    animation: none;
+  }
+
+  .lubeor-card-transition {
+    transition: none;
+  }
+}
