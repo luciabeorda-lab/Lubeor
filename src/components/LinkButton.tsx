@@ -5,9 +5,15 @@ interface LinkButtonProps {
   item: LinkItem;
   index: number;
   onPendingClick: (item: LinkItem) => void;
+  onInternalNavigate?: (view: NonNullable<LinkItem['internalView']>) => void;
 }
 
-export function LinkButton({ item, index, onPendingClick }: LinkButtonProps) {
+export function LinkButton({
+  item,
+  index,
+  onPendingClick,
+  onInternalNavigate,
+}: LinkButtonProps) {
   const delayClass =
     index === 0 ? 'lubeor-delay-1' : index === 1 ? 'lubeor-delay-2' : 'lubeor-delay-3';
 
@@ -65,10 +71,18 @@ export function LinkButton({ item, index, onPendingClick }: LinkButtonProps) {
     );
   }
 
+  const handleClick = () => {
+    if (item.internalView && onInternalNavigate) {
+      onInternalNavigate(item.internalView);
+      return;
+    }
+    onPendingClick(item);
+  };
+
   return (
     <button
       type="button"
-      onClick={() => onPendingClick(item)}
+      onClick={handleClick}
       className={baseClasses}
       aria-label={`${item.title}${item.description ? `. ${item.description}` : ''}`}
     >

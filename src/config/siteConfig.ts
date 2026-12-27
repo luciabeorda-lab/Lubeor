@@ -43,6 +43,7 @@ export const siteConfig: SiteConfig = {
       title: '✈️ Mis apps favoritas para viajar',
       description: 'Las herramientas que utilizo para organizar mis viajes.',
       url: TRAVEL_APPS_GUIDE_URL,
+      internalView: 'travel-essentials',
       openInNewTab: true,
       accent: 'sage',
       category: 'travel-apps',

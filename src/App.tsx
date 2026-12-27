@@ -4,20 +4,60 @@ import { EditorialImage } from './components/EditorialImage';
 import { Footer } from './components/Footer';
 import { LinkButton } from './components/LinkButton';
 import { NoticeToast } from './components/NoticeToast';
+import { TravelEssentialsPage } from './components/TravelEssentialsPage';
 import { siteConfig } from './config/siteConfig';
 import type { LinkItem, SocialLink } from './types/site';
 
+type ActiveView = 'home' | 'travel-essentials';
+
+function getViewFromHash(): ActiveView {
+  return window.location.hash === '#travel-essentials'
+    ? 'travel-essentials'
+    : 'home';
+}
+
 export default function App() {
   const [notice, setNotice] = useState<string | null>(null);
+  const [activeView, setActiveView] = useState<ActiveView>(() =>
+    getViewFromHash()
+  );
 
   const activeLinks = siteConfig.links.filter((item) => item.enabled);
   const showImage = siteConfig.brand.hero.showImage;
+
+  useEffect(() => {
+    const syncViewFromUrl = () => {
+      setActiveView(getViewFromHash());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', syncViewFromUrl);
+    window.addEventListener('popstate', syncViewFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncViewFromUrl);
+      window.removeEventListener('popstate', syncViewFromUrl);
+    };
+  }, []);
 
   useEffect(() => {
     if (!notice) return;
     const timer = window.setTimeout(() => setNotice(null), 3600);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  const navigateTo = (view: ActiveView) => {
+    const targetHash = view === 'travel-essentials' ? '#travel-essentials' : '';
+    if (view === 'home' && window.location.hash) {
+      window.history.pushState(
+        null,
+        '',
+        window.location.pathname + window.location.search
+      );
+    } else if (window.location.hash !== targetHash) {
+      window.history.pushState(null, '', targetHash);
+    }
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   const handlePendingLink = (item: LinkItem) => {
     setNotice(
@@ -30,6 +70,20 @@ export default function App() {
       `El perfil de ${social.label} de ${siteConfig.brand.name} se vinculará próximamente.`
     );
   };
+
+  if (activeView === 'travel-essentials') {
+    return (
+      <>
+        <TravelEssentialsPage
+          brandName={siteConfig.brand.name}
+          socials={siteConfig.socials}
+          onBack={() => navigateTo('home')}
+          onPendingSocial={handlePendingSocial}
+        />
+        <NoticeToast message={notice} onClose={() => setNotice(null)} />
+      </>
+    );
+  }
 
   return (
     <div className="lubeor-canvas flex min-h-svh flex-col justify-center">
@@ -74,6 +128,7 @@ export default function App() {
                     item={item}
                     index={index}
                     onPendingClick={handlePendingLink}
+                    onInternalNavigate={(view) => navigateTo(view)}
                   />
                 ))}
               </section>

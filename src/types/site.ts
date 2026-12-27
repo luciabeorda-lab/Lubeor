@@ -30,6 +30,8 @@ export interface LinkItem {
    * Dejá en null mientras el enlace no esté publicado.
    */
   url: string | null;
+  /** Vista interna opcional (ej: "travel-essentials") */
+  internalView?: 'travel-essentials';
   openInNewTab: boolean;
   accent: LinkAccent;
   /** Mensaje opcional si el usuario toca el enlace cuando url es null */
